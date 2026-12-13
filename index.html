@@ -345,6 +345,21 @@
     html:not(.shot) .s2 .slots { grid-template-columns: repeat(4, 1fr); }
     html:not(.shot) .s2 .col h2.section { margin-top: 0; }
     html:not(.shot) .s3 .cols { margin-top: 22px; align-items: center; }
+    html:not(.shot) .s3 .cols { grid-template-columns: 1.3fr 1fr; }
+    /* wide step 3: email + phone on one line (phone label shown as its placeholder) */
+    html:not(.shot) .s3 .contact-row { display: grid; grid-template-columns: 1fr 1fr; column-gap: 10px; }
+    html:not(.shot) .s3 .contact-row > .field { margin-top: 0; min-width: 0; }
+    html:not(.shot) .s3 .contact-row label[for="phone"] { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    html:not(.shot) .s3 .contact-row .box.short { height: 36px; }
+    html:not(.shot) .s3 .contact-row .box .lead { width: 40px; }
+    html:not(.shot) .s3 .contact-row .box .cc { width: 30px; }
+    html:not(.shot) .s3 .contact-row .box .vsep + input { padding-left: 9px; padding-right: 6px; }
+    html:not(.shot) .s3 .field.pair-row { margin-top: 12px; }
+    /* wide step 3: estimated value and Kitco account side by side */
+    html:not(.shot) .s3 .field.pair-row { display: grid; grid-template-columns: max-content 1fr; grid-template-rows: auto auto auto; column-gap: 14px; }
+    html:not(.shot) .s3 .field.pair-row > .field, html:not(.shot) .s3 .field.pair-row > .field + .field { display: grid; grid-row: span 3; grid-template-rows: subgrid; margin-top: 0; min-width: 0; column-gap: 0; }
+    html:not(.shot) .s3 .field.pair-row .label { white-space: nowrap; align-self: end; margin: 0; padding: 0; line-height: inherit; }
+    html:not(.shot) .s3 .field.pair-row > .field + .field .radios { height: 33px; align-items: center; }
     html:not(.shot) .step-head { display: grid; grid-template-columns: auto 1fr; column-gap: 54px; align-items: start; }
     html:not(.shot) .step-left { display: block; }
     html:not(.shot) .step-head h1.title { margin: 0; align-self: start; font-size: 38px; line-height: 44px; }
@@ -490,6 +505,7 @@
   .box .lead + input { padding-left: 0; }
   .box.short { height: 34px; }
   .box.shorter { height: 33px; }
+  .contact-row { display: contents; }
   .box.select { position: relative; }
   .box select {
     appearance: none; -webkit-appearance: none; border: 0; outline: 0; background: transparent; width: 100%; height: 100%;
@@ -676,7 +692,7 @@
       booking: "Booking…", bookError: "We couldn’t complete your booking. Please try again, or call 1 866 971-2677.", prevMonth: "Previous month", nextMonth: "Next month", unavailable: " (unavailable)",
       prepare: "Help us prepare for your visit",
       namePh: "Enter your name", nameLbl: "Name", emailPh: "Enter email address", emailLbl: "Email address",
-      phone: "Phone number", ccLbl: "Country code",
+      phone: "Phone number", phonePh: "Enter phone number", ccLbl: "Country code",
       value: "Estimated transaction value (CAD)", valuePick: "Select a range", valueLbl: "Estimated transaction value in Canadian dollars",
       account: "Do you have a Kitco account?", yes: "Yes", no: "No",
       notesLbl: "Please provide more details to help us prepare for your visit",
@@ -716,8 +732,8 @@
       pickDay: "Choisissez un jour marqué d’un point pour voir les heures.", noTimes: "Aucune heure n’est disponible ce mois-ci. Essayez le mois suivant.",
       booking: "Réservation…", bookError: "Impossible de terminer la réservation. Veuillez réessayer ou appeler au 1 866 971-2677.", prevMonth: "Mois précédent", nextMonth: "Mois suivant", unavailable: " (non disponible)",
       prepare: "Aidez-nous à préparer votre visite",
-      namePh: "Entrez votre nom", nameLbl: "Nom", emailPh: "Entrez votre adresse courriel", emailLbl: "Adresse courriel",
-      phone: "Numéro de téléphone", ccLbl: "Indicatif de pays",
+      namePh: "Entrez votre nom", nameLbl: "Nom", emailPh: "Adresse courriel", emailLbl: "Adresse courriel",
+      phone: "Numéro de téléphone", phonePh: "N° de téléphone", ccLbl: "Indicatif de pays",
       value: "Valeur estimée ($ CA)", valuePick: "Choisissez une fourchette", valueLbl: "Valeur estimée de la transaction en dollars canadiens",
       account: "Avez-vous un compte Kitco?", yes: "Oui", no: "Non",
       notesLbl: "Donnez-nous plus de détails pour nous aider à préparer votre visite",
@@ -849,6 +865,9 @@
   const rangeLabel = (r, l = lang) => r.hi
     ? `${money(r.lo, l === "fr")} – ${money(r.hi, l === "fr")}`
     : l === "fr" ? `${money(r.lo, true)} ou plus` : `${money(r.lo)} or more`;
+  // wide screens show "Enter phone number" inside the field (its label is hidden there)
+  const wideForm = () => !document.documentElement.classList.contains("shot") && matchMedia("(min-width: 960px)").matches;
+  const phonePh = cc => wideForm() ? T().phonePh : cc === "+1" ? "(555) 123-4567" : T().phone;
   const fmtMoney = s => { const d = digits(s).slice(0, 12); return d ? Number(d).toLocaleString("en-CA") : ""; };
 
   /* ---------- SimplyBook connection ----------
@@ -1218,6 +1237,7 @@
             <div class="box"><span class="lead">${vec("user")}</span><input name="name" autocomplete="name" placeholder="${t.namePh}" aria-label="${t.nameLbl}" value="${esc(f.name)}"></div>
             <div class="err">${err.name || ""}</div>
           </div>
+          <div class="contact-row">
           <div class="field ${bad("email")}">
             <div class="box"><span class="lead">${vec("mail")}</span><input name="email" type="email" inputmode="email" autocomplete="email" placeholder="${t.emailPh}" aria-label="${t.emailLbl}" value="${esc(f.email)}"></div>
             <div class="err">${err.email || ""}</div>
@@ -1226,9 +1246,10 @@
             <label class="label" for="phone">${t.phone}</label>
             <div class="box short">
               <span class="plus" aria-hidden="true">+</span><input class="cc" name="cc" type="tel" inputmode="numeric" autocomplete="tel-country-code" maxlength="4" aria-label="${t.ccLbl}" value="${esc(f.cc.slice(1))}"><span class="vsep"></span>
-              <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="${f.cc === "+1" ? "(555) 123-4567" : t.phone}" value="${esc(f.phone)}">
+              <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="${phonePh(f.cc)}" value="${esc(f.phone)}">
             </div>
             <div class="err">${err.phone || ""}</div>
+          </div>
           </div>
           <div class="field pair-row">
           <div class="field ${bad("value")}">
@@ -1417,6 +1438,7 @@
     });
     scroller.style.overflowY = "hidden";
   }
+  matchMedia("(min-width: 960px)").addEventListener("change", () => { if (state.step === 3) render(false); });
   let lastSize = "";
   addEventListener("resize", () => {
     // ignore the on-screen keyboard opening while typing
@@ -1499,7 +1521,7 @@
       f.cc = "+" + t.value;
       const ph = app.querySelector("[name=phone]");
       f.phone = ph.value = fmtPhone(f.phone, f.cc);
-      ph.placeholder = f.cc === "+1" ? "(555) 123-4567" : "Phone number";
+      ph.placeholder = phonePh(f.cc);
     }
     else if (t.name === "phone") { f.phone = fmtPhone(t.value, f.cc); t.value = f.phone; }
     else f[t.name] = t.value;
