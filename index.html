@@ -348,6 +348,7 @@
     html:not(.shot) .s3 .cols { grid-template-columns: 1.3fr 1fr; }
     /* wide step 3: email + phone on one line (phone label shown as its placeholder) */
     html:not(.shot) .s3 .contact-row { display: grid; grid-template-columns: 1fr 1fr; column-gap: 10px; }
+    html:not(.shot) .s3 .contact-row { margin-top: 9px; }
     html:not(.shot) .s3 .contact-row > .field { margin-top: 0; min-width: 0; }
     html:not(.shot) .s3 .contact-row label[for="phone"] { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
     html:not(.shot) .s3 .contact-row .box.short { height: 36px; }
@@ -506,6 +507,7 @@
   .box.short { height: 34px; }
   .box.shorter { height: 33px; }
   .contact-row { display: contents; }
+  .field + .contact-row > .field:first-child, .contact-row + .field { margin-top: 9px; }
   .box.select { position: relative; }
   .box select {
     appearance: none; -webkit-appearance: none; border: 0; outline: 0; background: transparent; width: 100%; height: 100%;
