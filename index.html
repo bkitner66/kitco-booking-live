@@ -347,13 +347,15 @@
     html:not(.shot) .s3 .cols { margin-top: 22px; align-items: center; }
     html:not(.shot) .s3 .cols { grid-template-columns: 1.3fr 1fr; }
     /* wide step 3: email + phone on one line (phone label shown as its placeholder) */
-    html:not(.shot) .s3 .contact-row { display: grid; grid-template-columns: 1fr 168px; column-gap: 10px; }   /* phone: just wider than (555) 555-5555 */
+    html:not(.shot) .s3 .contact-row { display: grid; grid-template-columns: 1fr 158px; column-gap: 10px; }   /* phone: just wider than (555) 555-5555 */
     html:not(.shot) .s3 .contact-row { margin-top: 9px; }
     html:not(.shot) .s3 .contact-row > .field { margin-top: 0; min-width: 0; }
     html:not(.shot) .s3 .contact-row label[for="phone"] { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
     html:not(.shot) .s3 .contact-row .box.short { height: 36px; }
     html:not(.shot) .s3 .contact-row .box .lead { width: 40px; }
-    html:not(.shot) .s3 .contact-row .box .cc { width: 30px; }
+    /* country code: room for two digits */
+    html:not(.shot) .s3 .contact-row .box .plus { padding-left: 11px; }
+    html:not(.shot) .s3 .contact-row .box .cc { width: 22px; padding: 0 3px 0 1px; }
     html:not(.shot) .s3 .contact-row .box .vsep + input { padding-left: 9px; padding-right: 6px; }
     html:not(.shot) .s3 .field.pair-row { margin-top: 12px; }
     /* wide step 3: estimated value and Kitco account side by side */
