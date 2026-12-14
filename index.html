@@ -347,7 +347,7 @@
     html:not(.shot) .s3 .cols { margin-top: 22px; align-items: center; }
     html:not(.shot) .s3 .cols { grid-template-columns: 1.3fr 1fr; }
     /* wide step 3: email + phone on one line (phone label shown as its placeholder) */
-    html:not(.shot) .s3 .contact-row { display: grid; grid-template-columns: 1fr 1fr; column-gap: 10px; }
+    html:not(.shot) .s3 .contact-row { display: grid; grid-template-columns: 1fr 168px; column-gap: 10px; }   /* phone: just wider than (555) 555-5555 */
     html:not(.shot) .s3 .contact-row { margin-top: 9px; }
     html:not(.shot) .s3 .contact-row > .field { margin-top: 0; min-width: 0; }
     html:not(.shot) .s3 .contact-row label[for="phone"] { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
@@ -694,7 +694,7 @@
       booking: "Booking…", bookError: "We couldn’t complete your booking. Please try again, or call 1 866 971-2677.", prevMonth: "Previous month", nextMonth: "Next month", unavailable: " (unavailable)",
       prepare: "Help us prepare for your visit",
       namePh: "Enter your name", nameLbl: "Name", emailPh: "Enter email address", emailLbl: "Email address",
-      phone: "Phone number", phonePh: "Enter phone number", ccLbl: "Country code",
+      phone: "Phone number", phonePh: "Enter phone no.", ccLbl: "Country code",
       value: "Estimated transaction value (CAD)", valuePick: "Select a range", valueLbl: "Estimated transaction value in Canadian dollars",
       account: "Do you have a Kitco account?", yes: "Yes", no: "No",
       notesLbl: "Please provide more details to help us prepare for your visit",
